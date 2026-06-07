@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FAF6EE;
+  --foreground: #2C2C2C;
+}
+
+@theme inline {
+  /* Brand colors */
+  --color-saffron: #E07A2F;
+  --color-saffron-deep: #C85A10;
+  --color-saffron-dark: #1A0A00;
+  --color-cream: #FAF6EE;
+  --color-parchment: #F0E8D8;
+  --color-charcoal: #2C2C2C;
+
+  /* Background & foreground */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Fonts */
+  --font-display: var(--font-cormorant);
+  --font-sans: var(--font-dm-sans);
+}
+
+/* ─── Base ─── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dm-sans), sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── Typography ─── */
+.font-display {
+  font-family: var(--font-cormorant), serif;
+}
+
+/* ─── Grain overlay ─── */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ─── Mandala decorative pattern ─── */
+.mandala-bg {
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    rgba(224, 122, 47, 0.04) 0%,
+    transparent 60%
+  ),
+  repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(224, 122, 47, 0.015) 0deg 10deg,
+    transparent 10deg 20deg
+  );
+}
+
+/* ─── Scroll animations ─── */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Decorative divider ─── */
+.sacred-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #E07A2F;
+}
+
+.sacred-divider::before,
+.sacred-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #E07A2F, transparent);
+}
+
+/* ─── Section labels ─── */
+.section-label {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #E07A2F;
+}
+
+/* ─── Warm card shadow ─── */
+.card-warm {
+  box-shadow:
+    0 1px 3px rgba(44, 28, 10, 0.06),
+    0 4px 16px rgba(44, 28, 10, 0.08),
+    0 16px 48px rgba(44, 28, 10, 0.05);
+}
+
+/* ─── Logo glow ─── */
+.logo-glow {
+  filter: drop-shadow(0 0 12px rgba(224, 122, 47, 0.45));
+}
+
+/* ─── GSAP pinned sections ─── */
+#smooth-wrapper {
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#smooth-content {
+  overflow: visible;
+  width: 100%;
+}
+
+/* ─── Calendar ─── */
+.calendar-day-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: #E07A2F;
+  margin: 0 auto;
+}
+
+/* ─── Orange CTA button ─── */
+.btn-saffron {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #E07A2F;
+  color: #FAF6EE;
+  padding: 0.75rem 2rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid #E07A2F;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-saffron::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.btn-saffron:hover::before {
+  transform: translateX(0);
+}
+
+.btn-outline-saffron {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: #E07A2F;
+  padding: 0.75rem 2rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid #E07A2F;
+  transition: all 0.25s ease;
+}
+
+.btn-outline-saffron:hover {
+  background-color: #E07A2F;
+  color: #FAF6EE;
+}
+
+/* ─── Scroll indicator animation ─── */
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(8px); opacity: 0.5; }
+}
+
+.scroll-indicator {
+  animation: scrollBounce 1.8s ease-in-out infinite;
+}
+
+/* ─── Sunburst spin ─── */
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin-slow {
+  animation: slowSpin 30s linear infinite;
+}
+
+/* ─── Text gradient ─── */
+.text-gradient-saffron {
+  background: linear-gradient(135deg, #E07A2F, #C85A10);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Warm background patterns ─── */
+.warm-dots {
+  background-image: radial-gradient(circle, rgba(224, 122, 47, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ─── Mission card hover ─── */
+.mission-card .card-overlay {
+  transition: opacity 0.4s ease;
+}
+
+.mission-card:hover .card-overlay {
+  opacity: 0.75 !important;
+}
+
+.mission-card .card-desc {
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.mission-card:hover .card-desc {
+  transform: translateY(0);
+}
+
+.mission-card img {
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.mission-card:hover img {
+  transform: scale(1.05);
+}
+
+/* ─── FAQ accordion border ─── */
+.faq-item[data-open="true"] {
+  border-left: 3px solid #E07A2F;
+  padding-left: 1.25rem;
+}
+
+/* ─── Event date badge ─── */
+.event-date-badge {
+  background: #E07A2F;
+  color: #FAF6EE;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+}
+
+/* ─── Progress bar ─── */
+.progress-bar-fill {
+  transition: width 0.1s linear;
+}
+
+/* ─── Why visit section ─── */
+.why-visit-number {
+  font-family: var(--font-cormorant), serif;
+  font-size: clamp(6rem, 20vw, 18rem);
+  font-weight: 700;
+  color: rgba(224, 122, 47, 0.06);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ─── Link underline hover ─── */
+.hover-underline {
+  position: relative;
+}
+
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1px;
+  background-color: #E07A2F;
+  transition: width 0.3s ease;
+}
+
+.hover-underline:hover::after {
+  width: 100%;
+}
