@@ -4,6 +4,7 @@ import MissionSection from '@/components/MissionSection'
 import EventsSection from '@/components/EventsSection'
 import WhyVisitSection from '@/components/WhyVisitSection'
 import MainFocusSection from '@/components/MainFocusSection'
+import BranchesSection from '@/components/BranchesSection'
 import FAQSection from '@/components/FAQSection'
 import Footer from '@/components/Footer'
 
@@ -19,6 +20,9 @@ export default function HomePage() {
       <EventsSection />
       <WhyVisitSection />
       <MainFocusSection />
+      {/* Breathing room between Philosophy and Branches */}
+      <div aria-hidden="true" className="h-20 lg:h-28 bg-cream" />
+      <BranchesSection />
       <FAQSection />
       <Footer />
     </>
